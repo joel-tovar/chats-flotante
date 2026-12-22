@@ -1,0 +1,111 @@
+<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="dark">
+<style>
+:root{--fg:#fff;--dim:rgba(255,255,255,.6);--faint:rgba(255,255,255,.12);--c1:#5ee0ff;--c2:#7a8bff;--c3:#c780ff;--aqui:#ffb86b;--vivo:#5cf0a0;--spring:cubic-bezier(.2,1.1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent;overflow:hidden}
+body{font:12.5px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:var(--fg);-webkit-user-select:none;cursor:default}
+button,input{font:inherit;color:inherit;background:none;border:0;outline:0;text-align:left}
+.stage{position:absolute;inset:0}
+.glass{position:absolute;inset:0;pointer-events:none;border-radius:var(--r,17px);
+ background:radial-gradient(150px 110px at var(--mx,20%) var(--my,0%),rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0)),rgba(22,22,27,.62);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.2)}
+.view{position:absolute;left:0;top:50%;translate:0 -50%;transform-origin:0 50%;transition:opacity .24s,transform .42s var(--spring),filter .24s}
+.hide{opacity:0;transform:scale(.92);filter:blur(8px);pointer-events:none}
+/* REPOSO: solo las barras */
+#rail{width:34px;padding:12px 8px;display:flex;flex-direction:column;gap:7px;cursor:grab}
+#rail i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .7s var(--spring)}
+#rail i.yo{background:var(--aqui);box-shadow:0 0 8px rgba(255,184,107,.7)}
+#rail i.nuevo{background:var(--c3)}
+#rail i.vivo{background:var(--vivo);animation:late 1.6s ease-in-out infinite}
+#rail i.corte{margin-top:5px}
+@keyframes late{50%{opacity:.35}}
+/* ABIERTO */
+#card{width:268px;padding:7px}
+#lista{max-height:470px;overflow-y:auto;overscroll-behavior:contain}
+#lista::-webkit-scrollbar{width:0}
+.fila{position:relative;display:grid;grid-template-columns:18px 1fr 40px;column-gap:8px;align-items:center;width:100%;padding:6px 6px 7px 8px;border-radius:11px;cursor:pointer;transition:background .15s,transform .2s var(--spring)}
+.fila:hover{background:rgba(255,255,255,.1)}.fila:active{transform:scale(.98)}
+.fila.yo{background:rgba(255,184,107,.13)}
+.em{font-size:14px;line-height:1;text-align:center;grid-row:1/3}
+.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.yo .t{font-weight:600}
+.n{grid-column:3;grid-row:1/3;text-align:right;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.fila.sin{padding-block:5px}.fila.sin .t{color:var(--dim)}
+.b{grid-column:2;height:3px;margin-top:5px;border-radius:2px;background:var(--faint);overflow:hidden}
+.b i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transform-origin:0 50%}
+.yo .b i{background:var(--aqui)}
+.fila.vivo .b i{width:38%!important;background:linear-gradient(90deg,transparent,var(--vivo),transparent);animation:corre 1.5s ease-in-out infinite!important}
+.vivo .n{color:var(--vivo)}
+@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(265%)}}
+.sec{display:flex;align-items:center;gap:6px;padding:7px 8px 4px;font-size:11px;color:var(--dim)}
+.sec b{width:6px;height:6px;border-radius:50%;background:var(--vivo);animation:late 1.6s ease-in-out infinite}
+.entra .b i{animation:crece .6s var(--spring) both;animation-delay:calc(var(--k)*28ms)}
+.entra .fila{animation:llega .34s var(--spring) both;animation-delay:calc(var(--k)*18ms)}
+@keyframes crece{from{transform:scaleX(0)}}@keyframes llega{from{opacity:0;transform:translateX(-10px)}}
+.st{display:none;grid-column:3;grid-row:1/3;justify-self:end;width:24px;height:24px;border-radius:8px;text-align:center;font-size:13px;color:var(--dim);cursor:pointer}
+.st:hover{background:var(--faint);color:var(--fg)}
+.fila:hover .st{display:block}.fila:hover .n{visibility:hidden}
+.fijo .st{color:var(--aqui)}
+.punto{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c3);margin-right:6px;vertical-align:1px}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:3px;padding:2px 8px 2px 6px;font-size:11px;color:var(--dim)}
+#mas{padding:5px 8px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--fg)}#mas:hover{background:var(--faint)}
+#q{width:100%;padding:7px 10px;margin-bottom:5px;border-radius:10px;background:rgba(0,0,0,.24);-webkit-user-select:text;cursor:text}
+#q::placeholder{color:var(--dim)}#q:focus{box-shadow:0 0 0 1.5px var(--c2)}
+.gr{display:flex;justify-content:space-between;width:100%;padding:7px 8px;border-radius:10px;cursor:pointer}
+.gr:hover{background:var(--faint)}.gr span:last-child{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
+.nota{padding:6px 8px;font-size:11px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+<div class="glass" id="vidrio"></div>
+<div class="stage">
+ <div id="rail" class="view"></div>
+ <div id="card" class="view hide"><input id="q" placeholder="Buscar un chat" hidden><div id="lista"></div>
+  <div class="pie"><button id="mas">Ver más</button><span>barra: hoy y ayer</span></div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),post=m=>{try{window.webkit.messageHandlers.app.postMessage(m)}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
+const llano=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+const emoji=g=>{const m=g&&g.match(/^\S+/);return m&&/\p{Extended_Pictographic}/u.test(m[0])?m[0]:"💬"}
+let D=null,abierto=false,mas=false,grupos=new Set(),yoId=null,pw=0,ph=0,hT=null,arrastra=null
+const TOPE=6
+const actual=()=>D.chats.reduce((a,c)=>c.u>(a?a.u:0)?c:a,null)
+const hace=ms=>{const m=Math.floor(ms/60000);return m<1?"ahora":m<60?m+" min":m<1440?Math.floor(m/60)+" h":Math.floor(m/1440)+" d"}
+const enMarcha=()=>D.chats.filter(c=>c.c).sort((a,b)=>b.c-a.c)
+function recientes(){ // fijados y luego lo último que abriste; si hoy y ayer hubo poco, completa hasta 3
+ const o=D.chats.filter(c=>!c.c&&c.u),f=o.filter(c=>c.f),r=o.filter(c=>!c.f&&!c.r),hoy=r.filter(c=>c.n>0)
+ return[...f,...(hoy.length<3?r.slice(0,3):hoy).slice(0,Math.max(0,TOPE-f.length))]}
+const fila=(c,k,tope,enGrupo)=>`<div class="fila${c.id===yoId?" yo":""}${c.c?" vivo":c.n?"":" sin"}${c.f?" fijo":""}" style="--k:${k}" data-id="${c.id}" title="${esc(c.t)}${c.n?` · ${c.n===1?"1 vez":c.n+" veces"} entre hoy y ayer`:""}"><span class="em">${enGrupo?"":emoji(c.g)}</span><span class="t">${c.nuevo&&!c.c&&c.id!==yoId?'<b class="punto"></b>':""}${esc(c.t)}</span><span class="n" data-d="${c.c||c.u||c.a}">${hace(Date.now()-(c.c||c.u||c.a))}</span><button class="st" data-fijar="${c.id}" aria-label="${c.f?"Soltar":"Fijar arriba"}">${c.f?"★":"☆"}</button>${c.n||c.c?`<span class="b"><i style="width:${Math.max(6,Math.round(c.n/tope*100))}%"></i></span>`:""}</div>`
+setInterval(()=>{if(abierto)document.querySelectorAll(".n").forEach(e=>{const t=hace(Date.now()-e.dataset.d);if(e.textContent!==t)e.textContent=t})},5000)
+function pinta(entra){
+ if(!D)return
+ const tope=Math.max(1,...D.chats.map(c=>c.n)),viv=enMarcha(),rec=recientes()
+ $("rail").innerHTML=viv.map(c=>`<i class="vivo" style="width:18px"></i>`).join("")+rec.map((c,k)=>`<i class="${c.id===yoId?"yo":c.nuevo?"nuevo":""}${!k&&viv.length?" corte":""}" style="width:${Math.round(5+13*c.n/tope)}px"></i>`).join("")
+ const q=mas?llano($("q").value.trim()):"";let h=""
+ if(!mas)h=(viv.length?`<div class="sec"><b></b>Corriendo ahora</div>`+viv.map((c,k)=>fila(c,k,tope)).join("")+(rec.length?`<div class="sec">Recientes</div>`:""):"")+rec.map((c,k)=>fila(c,k+viv.length,tope)).join("")
+ else if(q){const r=D.chats.filter(c=>llano(c.t+" "+c.g).includes(q)).slice(0,30);h=r.map((c,k)=>fila(c,k,tope)).join("")||'<div class="nota">Ningún chat de los últimos 30 días dice eso.</div>'}
+ else{h=[...D.grupos,""].map(g=>{const l=D.chats.filter(c=>c.g===g&&!c.r);if(!l.length)return"";const a=grupos.has(g)
+   return`<button class="gr" data-g="${esc(g)}"><span>${esc(g||"💬 Sin grupo")}</span><span>${l.length} ${a?"▾":"▸"}</span></button>`+(a?l.map((c,k)=>fila(c,k,tope,true)).join(""):"")}).join("")
+   +`<div class="nota">Últimos 30 días. Las ${D.rutinas.toLocaleString("es-CO")} corridas de rutinas van aparte.</div>`}
+ const L=$("lista"),y=L.scrollTop;L.classList.toggle("entra",!!entra);L.innerHTML=h;L.scrollTop=y
+ $("q").hidden=!mas;$("mas").textContent=mas?"Ver menos":"Ver más";mide()}
+function mide(){const e=abierto?$("card"):$("rail"),w=e.offsetWidth,h=e.offsetHeight
+ document.documentElement.style.setProperty("--r",abierto?"18px":"17px")
+ if(Math.abs(w-pw)>1||Math.abs(h-ph)>1){pw=w;ph=h;post({t:"size",w,h,r:abierto?18:17})}}
+function abre(v){if(v===abierto)return;abierto=v;if(!v){mas=false;grupos.clear();$("q").value="";$("q").blur()}
+ $("rail").classList.toggle("hide",v);$("card").classList.toggle("hide",!v);post({t:"abierta",v});pinta(v)}
+function hov(on){clearTimeout(hT);if(on)hT=setTimeout(()=>{if(arrastra===null)abre(true)},110);else{arrastra=null;abre(false)}}
+window.render=p=>{const antes=JSON.stringify(D);D=p;const a=actual();if(a)yoId=a.id;if(JSON.stringify(D)!==antes)pinta()}
+$("lista").addEventListener("click",e=>{const s=e.target.closest(".st"),g=e.target.closest(".gr"),f=e.target.closest(".fila")
+ if(s)return post({t:"fijar",id:s.dataset.fijar})
+ if(g){const k=g.dataset.g;grupos.has(k)?grupos.delete(k):grupos.add(k);return pinta()}
+ if(f){yoId=f.dataset.id;post({t:"abrir",id:yoId});abre(false)}})
+$("mas").onclick=()=>{mas=!mas;grupos.clear();$("q").value="";pinta(true);if(mas){post({t:"teclado"});$("q").focus()}}
+$("q").oninput=()=>pinta()
+$("q").onkeydown=e=>{if(e.key==="Escape")abre(false);if(e.key==="Enter"){const f=$("lista").querySelector(".fila");if(f)f.click()}}
+$("rail").onpointerdown=e=>{arrastra=e.screenY;$("rail").setPointerCapture(e.pointerId)}
+$("rail").onpointermove=e=>{if(arrastra===null)return;const d=e.screenY-arrastra;if(d){arrastra=e.screenY;post({t:"mover",dy:d})}}
+$("rail").onpointerup=()=>{arrastra=null;abre(true)}
+$("rail").onpointercancel=$("rail").onlostpointercapture=()=>{arrastra=null}
+addEventListener("pointermove",e=>{const s=document.documentElement.style;s.setProperty("--mx",e.clientX/innerWidth*100+"%");s.setProperty("--my",e.clientY/innerHeight*100+"%")})
+</script>
