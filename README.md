@@ -14,7 +14,7 @@ Unas barritas pequeñas en el borde izquierdo de tu Mac te dicen qué chats de C
 - **Recientes**: hasta 6 chats, el último que abriste primero. La barra cuenta las veces que abriste cada uno entre hoy y ayer.
 - **Ver más**: el resto de los últimos 30 días, por tus grupos, con buscador.
 - **☆** fija un chat. Arrastra las barritas para subirlas o bajarlas.
-- Solo se ve cuando la app de Claude está al frente.
+- Solo se ve cuando la app de Claude está a la vista, también si trabajas en otra pantalla.
 
 | Color | Significa |
 |---|---|
